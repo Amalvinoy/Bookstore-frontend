@@ -4,10 +4,47 @@ import EditProfile from '../components/EditProfile';
 import { TabItem, Tabs } from "flowbite-react";
 import { HiAdjustments, HiClipboardList, HiUserCircle } from "react-icons/hi";
 import { MdDashboard } from "react-icons/md";
+import { use } from 'react';
+import { useState } from 'react';
 
 
 function Profile() {
-  
+
+  const[bookDetails,setBookDetails]=useState({
+    title:"",
+    publisher:"",
+    author:"",
+    language:"",
+    noOfPages:"",
+    isbn:"",
+    imageUrl:"",
+    category:"",
+    price:"",
+    discountPrice:"",
+    abstract:"",
+    uploadImage:[]
+  })
+  const handleAddBook = async()=>{
+    if(
+      bookDetails.title==""||
+      bookDetails.publisher==""||
+      bookDetails.author==""||
+      bookDetails.language==""||
+      bookDetails.noOfPages==""||
+      bookDetails.isbn==""||
+      bookDetails.imageUrl==""||
+      bookDetails.category==""||
+      bookDetails.price==""||
+      bookDetails.discountPrice==""||
+      bookDetails.abstract==""
+    ){
+      alert("Please fill all the details")
+      return
+    }
+    else{
+      console.log("Book Details:",bookDetails);
+    }
+  }
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -68,16 +105,17 @@ function Profile() {
 
    
         <div className="grid grid-cols-2 gap-6">
-          <input type="text" placeholder="Title" className="p-2 border rounded" />
-          <input type="text" placeholder="Publisher" className="p-2 border rounded" />
-          <input type="text" placeholder="Author" className="p-2 border rounded" />
-          <input type="text" placeholder="Language" className="p-2 border rounded" />
-          <input type="text" placeholder="No of Pages" className="p-2 border rounded" />
-          <input type="text" placeholder="ISBN" className="p-2 border rounded" />
-          <input type="text" placeholder="Image URL" className="p-2 border rounded" />
-          <input type="text" placeholder="Category" className="p-2 border rounded" />
-          <input type="text" placeholder="Price" className="p-2 border rounded" />
-          <input type="text" placeholder="Discount Price" className="p-2 border rounded" />
+          <input
+           onChange={e=>setBookDetails({...bookDetails,title:e.target.value})} type="text" placeholder="Title" className="p-2 border rounded" />
+          <input onChange={e=>setBookDetails({...bookDetails,publisher:e.target.value})} type="text" placeholder="Publisher" className="p-2 border rounded" />
+          <input onChange={e=>setBookDetails({...bookDetails,author:e.target.value})} type="text" placeholder="Author" className="p-2 border rounded" />
+          <input onChange={e=>setBookDetails({...bookDetails,language:e.target.value})} type="text" placeholder="Language" className="p-2 border rounded" />
+          <input onChange={e=>setBookDetails({...bookDetails,noOfPages:e.target.value})} type="text" placeholder="No of Pages" className="p-2 border rounded" />
+          <input onChange={e=>setBookDetails({...bookDetails,isbn:e.target.value})} type="text" placeholder="ISBN" className="p-2 border rounded" />
+          <input onChange={e=>setBookDetails({...bookDetails,imageUrl:e.target.value})} type="text" placeholder="Image URL" className="p-2 border rounded" />
+          <input onChange={e=>setBookDetails({...bookDetails,category:e.target.value})} type="text" placeholder="Category" className="p-2 border rounded" />
+          <input onChange={e=>setBookDetails({...bookDetails,price:e.target.value})} type="text" placeholder="Price" className="p-2 border rounded" />
+          <input onChange={e=>setBookDetails({...bookDetails,discountPrice:e.target.value})} type="text" placeholder="Discount Price" className="p-2 border rounded" />
         </div>
   
         <textarea
@@ -91,7 +129,8 @@ function Profile() {
           <button className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded">
             Reset
           </button>
-          <button className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+          <button onClick={handleAddBook} className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+            
             Submit
           </button>
         </div>
