@@ -4,13 +4,16 @@ import "./index.css";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import ContextShare from "./contextShareAPI/ContextShare.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <GoogleOAuthProvider clientId="784846842557-fagqnga1d8kgv603ch5ou2iit6h59c86.apps.googleusercontent.com">
-      <BrowserRouter>
+    <BrowserRouter>
+    <GoogleOAuthProvider clientId="784846842557-fagqnga1d8kgv603ch5ou2iit6h59c86.apps.googleusercontent.com">    
+      <ContextShare>
         <App />
-      </BrowserRouter>
+      </ContextShare>
     </GoogleOAuthProvider>
+    </BrowserRouter>
   </StrictMode>
 );

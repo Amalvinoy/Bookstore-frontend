@@ -29,7 +29,7 @@ const Header = () => {
           <FaInstagram className="cursor-pointer hover:text-pink-600" />
           <FaFacebookF className="cursor-pointer hover:text-blue-600" />
           <Link
-            to="/auth"
+            to="/login"
             className="border border-black px-3 py-1 rounded-md flex items-center gap-1 hover:bg-black hover:text-white transition"
           >
             <FaUser />

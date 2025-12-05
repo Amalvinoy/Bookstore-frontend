@@ -35,7 +35,7 @@ function App() {
       <Route path="/login" element={<Auth />} />
       <Route path="/register" element={<Auth register/>} />
       <Route path="/books" element={<AllBooks />} />
-      <Route path="/viewbook" element={<ViewBooks />} />
+      <Route path="/viewbook/:id" element={<ViewBooks />} />
       <Route path="/careers" element={<Careers />} />
       <Route path="/contact" element={<Contacts />} />
       <Route path="/profile" element={<Profile />} />
